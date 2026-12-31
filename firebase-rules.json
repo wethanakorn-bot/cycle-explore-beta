@@ -1,0 +1,33 @@
+{
+  "rules": {
+    ".read": false, ".write": false,
+    "rooms": {
+      "$room": {
+        ".read": "auth != null && $room.matches(/^[A-F0-9]{16}$/)",
+        "members": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && $room.matches(/^[A-F0-9]{16}$/)",
+            ".validate": "!newData.exists() || (newData.hasChildren(['name','role','voice','joinedAt']) && newData.child('name').isString() && newData.child('name').val().length <= 30 && newData.child('voice').isBoolean())"
+          }
+        },
+        "meeting": {
+          ".write": "auth != null && root.child('rooms').child($room).child('members').child(auth.uid).exists()"
+        },
+        "signals": {
+          "$target": {
+            "$event": {
+              ".write": "auth != null && root.child('rooms').child($room).child('members').child(auth.uid).exists() && ((!data.exists() && newData.child('from').val() === auth.uid && root.child('rooms').child($room).child('members').child($target).exists()) || (auth.uid === $target && !newData.exists()))"
+            }
+          }
+        },
+        "alerts": {
+          "$alert": {
+            ".write": "auth != null && root.child('rooms').child($room).child('members').child(auth.uid).exists() && !data.exists() && newData.child('from').val() === auth.uid",
+            "resolved": { ".write": "auth != null && data.parent().child('from').val() === auth.uid && newData.val() === true" },
+            "ack": { "$uid": { ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($room).child('members').child(auth.uid).exists() && newData.val() === true" } }
+          }
+        }
+      }
+    }
+  }
+}
