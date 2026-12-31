@@ -1,4 +1,4 @@
-# Cycle Explore Beta 0.1
+# Cycle Explore Beta 0.5
 
 Web-first prototype for bicycle tourism. Independent original UI, intended for small-group testing.
 
@@ -8,7 +8,12 @@ Web-first prototype for bicycle tourism. Independent original UI, intended for s
 3. For testing locally: python -m http.server 8000, open http://localhost:8000. Map needs an internet connection. GPS/mic need HTTPS (localhost also supported).
 
 ## Routes
-Select 2+ points on the OSM map or enter lat,long. Set preferences then calculate. In Settings, enter your own GraphHopper key (used in browser memory only). Check GraphHopper plan supports custom_model, and restrict quota. Calls are sent directly to the provider; do not share a privileged secret or add it to the source. A custom model uses an existing bike profile and cannot turn prohibited roads into permitted routes. Road types may be incomplete. Gravel as a surface is not yet independently filtered; the TRACK setting refers to road class. Canal paths not specifically identified yet. This prototype computes route alternatives by three preset requests rather than guaranteed distinct routes. The provider may reject some road values/custom model; errors are shown, not silently ignored. Test route and road class accuracy before real use.
+BRouter is the default routing engine. Choose the origin, destination and optional waypoints, then set road preferences (prefer/allow/avoid/ban) and calculate. BRouter receives a custom trekking profile with road-class costs and explicit bicycle-access restrictions. The gravel/track option also checks known gravel/unpaved surface tags. Missing or inaccurate OSM tags can affect routing; never assume a route is legally or physically usable. Do not silently override failed preferences. Three preset calculations are not guaranteed to produce distinct routes.
+
+For personal, occasional experiments, the public BRouter endpoint is prefilled in Settings. Explicit confirmation is required before sending route coordinates and profile data; see https://www.brouter.de/privacypolicy.html. The public instance is not a production service or guaranteed available for multiple users. Obtain permission or deploy an authorized BRouter server with suitable CORS, capacity and TLS before larger group testing. The demo limits 5 waypoints and 100 km straight-line total; requests run sequentially with a delay, no automatic background routing. Custom profile uploads are cached within the tab.
+Routing uses a modified trekking profile from https://github.com/abrensch/brouter (MIT; copyright notice and full license embedded in index.html).
+GraphHopper remains optional for place name search and fallback routes. Set a personal key in Settings (browser memory only); GraphHopper Custom still requires a compatible plan. Routing with BRouter needs no GraphHopper key. No API keys or live trip data should be committed to GitHub.
+The BRouter request/GeoJSON integration was tested with mock data; live server and mobile end-to-end verification remain necessary.
 
 ## Group test
 Create Firebase project, enable Anonymous authentication, set up Realtime Database, use firebase-rules.json as a starting point AFTER reviewing it. Add the GitHub Pages hostname to Firebase authorized domains as needed. Paste Firebase web config JSON into Settings; each tester must do this for v0.1. Create room and send 16-character code privately. This is bearer-code access for trusted beta testers, NOT hardened production authentication; anyone with code and a Firebase account can read room info. Keep room codes private, opt in to share location, delete room data using Firebase console after the test. No history cleanup automation. Roles are self-selected and not authority-enforced.
