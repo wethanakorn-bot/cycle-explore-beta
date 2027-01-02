@@ -1,4 +1,4 @@
-# Cycle Explore Beta 0.6
+# Cycle Explore Beta 0.7
 
 Web-first prototype for bicycle tourism. Independent original UI, intended for small-group testing.
 
@@ -13,7 +13,7 @@ BRouter is the default routing engine. Choose the origin, destination and option
 For personal, occasional experiments, the public BRouter endpoint is prefilled in Settings. Explicit confirmation is required before sending route coordinates and profile data; see https://www.brouter.de/privacypolicy.html. The public instance is not a production service or guaranteed available for multiple users. Obtain permission or deploy an authorized BRouter server with suitable CORS, capacity and TLS before larger group testing. The demo limits 5 waypoints and 100 km straight-line total; requests run sequentially with a delay, no automatic background routing. Custom profile uploads are cached within the tab.
 Routing uses a modified trekking profile from https://github.com/abrensch/brouter (MIT; copyright notice and full license embedded in index.html).
 Geoapify is used only for place-name search (free account: 3,000 credits/day, one credit per geocoding request, no automatic paid upgrade). Set a personal browser API key in Settings, restrict its allowed origin/referrer to the GitHub Pages site, and do not commit keys to GitHub. Coordinate search, GPS and map selection do not require an API key. Only the entered search text is sent to Geoapify, not the live GPS position or group data. Search results are cached within the tab; attribution is displayed with results. BRouter is the only routing engine, with no fallback.
-The BRouter request/GeoJSON integration was tested with mock data; live server and mobile end-to-end verification remain necessary.
+The BRouter request/GeoJSON integration was tested with mock data. Beta 0.7 removes the unsupported cycleway:both:oneway lookup from the upstream trekking profile; remaining lane direction rules are retained. All lookups and values were checked against the v1.7.9 lookup table (11.1), and profile grammar and costs were checked by a JavaScript simulation of the expression syntax. Live server routing and mobile end-to-end verification remain necessary.
 
 ## Group test
 Create Firebase project, enable Anonymous authentication, set up Realtime Database, use firebase-rules.json as a starting point AFTER reviewing it. Add the GitHub Pages hostname to Firebase authorized domains as needed. Paste Firebase web config JSON into Settings; each tester must do this for v0.1. Create room and send 16-character code privately. This is bearer-code access for trusted beta testers, NOT hardened production authentication; anyone with code and a Firebase account can read room info. Keep room codes private, opt in to share location, delete room data using Firebase console after the test. No history cleanup automation. Roles are self-selected and not authority-enforced.
