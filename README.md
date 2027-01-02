@@ -1,4 +1,4 @@
-# Cycle Explore Beta 0.5
+# Cycle Explore Beta 0.6
 
 Web-first prototype for bicycle tourism. Independent original UI, intended for small-group testing.
 
@@ -12,7 +12,7 @@ BRouter is the default routing engine. Choose the origin, destination and option
 
 For personal, occasional experiments, the public BRouter endpoint is prefilled in Settings. Explicit confirmation is required before sending route coordinates and profile data; see https://www.brouter.de/privacypolicy.html. The public instance is not a production service or guaranteed available for multiple users. Obtain permission or deploy an authorized BRouter server with suitable CORS, capacity and TLS before larger group testing. The demo limits 5 waypoints and 100 km straight-line total; requests run sequentially with a delay, no automatic background routing. Custom profile uploads are cached within the tab.
 Routing uses a modified trekking profile from https://github.com/abrensch/brouter (MIT; copyright notice and full license embedded in index.html).
-GraphHopper remains optional for place name search and fallback routes. Set a personal key in Settings (browser memory only); GraphHopper Custom still requires a compatible plan. Routing with BRouter needs no GraphHopper key. No API keys or live trip data should be committed to GitHub.
+Geoapify is used only for place-name search (free account: 3,000 credits/day, one credit per geocoding request, no automatic paid upgrade). Set a personal browser API key in Settings, restrict its allowed origin/referrer to the GitHub Pages site, and do not commit keys to GitHub. Coordinate search, GPS and map selection do not require an API key. Only the entered search text is sent to Geoapify, not the live GPS position or group data. Search results are cached within the tab; attribution is displayed with results. BRouter is the only routing engine, with no fallback.
 The BRouter request/GeoJSON integration was tested with mock data; live server and mobile end-to-end verification remain necessary.
 
 ## Group test
@@ -25,4 +25,4 @@ Create Firebase project, enable Anonymous authentication, set up Realtime Databa
 
 ## Data & limitations
 Local trips stored in localStorage, GPX export available. No Google Drive sync yet. Shell cache only; offline map tiles not downloaded. Web installer behavior varies; no app icons yet. MapLibre was planned; this small prototype uses Leaflet with OSM standard tiles for basic interactive viewing, no prefetch/offline caching. Attribution shown.
-Tests: JavaScript syntax and JSON parsing passed. Browser smoke test could not run because the local Chromium installation is missing its executable. Live GraphHopper/Firebase/WebRTC and physical GPS require tester credentials/devices.
+Tests: JavaScript syntax and JSON parsing passed. Browser smoke test could not run because the local Chromium installation is missing its executable. Live Geoapify/BRouter/Firebase/WebRTC and physical GPS require tester credentials/devices.
