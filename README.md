@@ -1,4 +1,4 @@
-# Cycle Explore Beta 0.8
+# Cycle Explore Beta 0.9
 
 Web-first prototype for bicycle tourism. Independent original UI, intended for small-group testing.
 
@@ -16,6 +16,8 @@ Geoapify is used only for place-name search (free account: 3,000 credits/day, on
 The BRouter request/GeoJSON integration was tested with mock data. Beta 0.7 removes the unsupported cycleway:both:oneway lookup from the upstream trekking profile; remaining lane direction rules are retained. All lookups and values were checked against the v1.7.9 lookup table (11.1), and profile grammar and costs were checked by a JavaScript simulation of the expression syntax. Live server routing and mobile end-to-end verification remain necessary.
 
 Beta 0.8: when neighborhood roads are preferred and neither primary nor secondary roads are preferred, allow and avoid multipliers change from 1.35/5 to 2.5/12 and the trekking turning cost changes from 90 to 15. Other profiles are unchanged; bans remain unchanged. The Thai road summary groups observed road classes and displays unreported distance separately. Tests use simulated route costs, not live Bangkok routes.
+
+Beta 0.9: Explore defaults to prefer cycleways, community streets and permitted paths, avoid primary and secondary roads, and allow tracks. Ranked costs are 1 / 1.25 / 1.6 / 18 / 30, and track 8.4. Explicit controls override through separate prefer/allow/avoid bands; bans always remain 10000. For neighborhood-focused settings only, inherited road-choice numerical multipliers no longer affect ranking, while the inherited exclusion check, bicycle permission, explicit bans and wrong-direction prohibitions remain; Easy/Fast remain identical. No live traffic measurements are used. Simulated expression and lookup tests passed; live results still require comparison to actual route data.
 
 ## Group test
 Create Firebase project, enable Anonymous authentication, set up Realtime Database, use firebase-rules.json as a starting point AFTER reviewing it. Add the GitHub Pages hostname to Firebase authorized domains as needed. Paste Firebase web config JSON into Settings; each tester must do this for v0.1. Create room and send 16-character code privately. This is bearer-code access for trusted beta testers, NOT hardened production authentication; anyone with code and a Firebase account can read room info. Keep room codes private, opt in to share location, delete room data using Firebase console after the test. No history cleanup automation. Roles are self-selected and not authority-enforced.
